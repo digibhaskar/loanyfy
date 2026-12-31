@@ -1,0 +1,167 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Loanyfy</title>
+<meta name="claude:search" content="Business loan aur OD limit ka byaj calculator, Hinglish me. EMI, flat aur reducing byaj, processing fee, OD ke dinon ka byaj, documents aur apne rate ke notes. Loanyfy, loan EMI calculator app.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: ek column, upar 3 tab, har tab me form phir bada jawab */
+:root{--bg:#f1f4f3;--card:#fff;--fg:#14262b;--mut:#55696f;--line:#cfdad8;--acc:#0b6e69;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1719;--card:#162326;--fg:#e6efee;--mut:#9db2b5;--line:#2c4044;--acc:#4cc3b8;--on:#06201e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1719;--card:#162326;--fg:#e6efee;--mut:#9db2b5;--line:#2c4044;--acc:#4cc3b8;--on:#06201e;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:520px;margin:0 auto;padding-block:20px 32px}
+h1{margin:0 0 12px;font-size:1.5rem}h2{font-size:1.05rem;margin:0}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+button{font:inherit;padding:10px 4px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section{display:flex;flex-direction:column;gap:12px}
+label{display:flex;flex-direction:column;gap:4px;color:var(--mut);font-size:.9rem}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%;box-sizing:border-box}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>*{min-width:0}
+.out{background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:14px;font-variant-numeric:tabular-nums}
+.big{font-size:2rem;font-weight:700;color:var(--acc)}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:8px 0 0}dd{margin:0;text-align:right;font-weight:600}dt{color:var(--mut)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}summary{cursor:pointer;font-weight:600}
+.note{color:var(--mut);font-size:.85rem;margin:0}
+.line{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.line b{font-size:1.1rem}.line small{color:var(--mut);font-size:.9rem}
+</style>
+<main>
+<h1>Loanyfy</h1>
+<nav>
+<button data-t="bl" aria-pressed="true">Business loan</button>
+<button data-t="od" aria-pressed="false">OD limit</button>
+<button data-t="info" aria-pressed="false">Jankari</button>
+<button data-t="ta" aria-pressed="false">Tamil</button>
+<button data-t="te" aria-pressed="false">Telugu</button>
+<button data-t="kn" aria-pressed="false">Kannada</button>
+</nav>
+
+<section id="bl">
+<label>Loan amount (₹)<input id="amt" type="number" inputmode="decimal" min="0" value="100000"></label>
+<div class="two">
+<label>Byaj (%)<input id="rate" type="number" inputmode="decimal" min="0" step="0.01" value="10"></label>
+<label>% kis hisab se<select id="per"><option value="1">Saalana</option><option value="12">Mahine ka</option></select></label>
+<label>Kitne saal<input id="yrs" type="number" inputmode="decimal" min="0" step="0.5" value="1"></label>
+<label>Byaj ka tarika<select id="type"><option value="red">Reducing</option><option value="flat">Flat</option></select></label>
+</div>
+<label>Processing fee (%), na ho to 0<input id="fee" type="number" inputmode="decimal" min="0" step="0.01" value="0"></label>
+<div class="out" aria-live="polite"><div>Har mahine EMI</div><div class="big" id="emi"></div>
+<dl><dt>Total byaj</dt><dd id="int"></dd><dt>Total wapsi (mool + byaj)</dt><dd id="tot"></dd><dt>Processing fee + 18% GST</dt><dd id="pf"></dd></dl></div>
+</section>
+
+<section id="od" hidden>
+<label>OD limit (₹)<input id="lim" type="number" inputmode="decimal" min="0" value="500000"></label>
+<label>Kitna paisa use kiya (₹)<input id="use" type="number" inputmode="decimal" min="0" value="100000"></label>
+<div class="two">
+<label>Byaj saalana (%)<input id="orate" type="number" inputmode="decimal" min="0" step="0.01" value="10"></label>
+<label>Kitne din<input id="days" type="number" inputmode="numeric" min="0" value="30"></label>
+</div>
+<div class="out" aria-live="polite"><div>Is avadhi ka byaj</div><div class="big" id="oint"></div>
+<dl><dt>Ek din ka byaj</dt><dd id="oday"></dd><dt>Limit me bacha paisa</dt><dd id="left"></dd></dl></div>
+<p class="note">Byaj sirf use kiye paise par, 365 din ke hisab se. Beech me amount badle to har hisse ka alag nikalein.</p>
+</section>
+
+<section id="info" hidden>
+<h2>Businessman ke aam sawal</h2>
+<details><summary>Business loan aur OD me kya farak hai?</summary><p>Business loan me poora paisa ek baar milta hai aur EMI me wapas hota hai. OD me ek limit milti hai, jab chahe nikalo aur jama karo. Byaj use kiye paise par lagta hai.</p></details>
+<details><summary>Flat aur reducing me kya farak hai?</summary><p>Flat me poore loan par poore time byaj lagta hai. Reducing me sirf bache hue mool par. Same % par flat mehnga padta hai.</p></details>
+<details><summary>10% par 1 lakh ka kitna byaj?</summary><p>1 saal me: flat ₹10,000. Reducing (12 EMI) lagbhag ₹5,499.</p></details>
+<details><summary>Kaun se documents lagte hain?</summary><p>Aam taur par: PAN, Aadhaar, pata proof, business registration (Udyam ya GST), 2-3 saal ka ITR, 6-12 mahine ka bank statement, photo. Security wale loan me property ke kagaz. Apne bank ki list se confirm karein.</p></details>
+<h2>Hamare yahan ke rate aur charges</h2>
+<label>Yahan likh lein. Sirf isi phone/browser me save hota hai.<textarea id="notes" rows="6" placeholder="Business loan rate:&#10;OD rate:&#10;Processing fee:&#10;Renewal charge:"></textarea></label>
+<p class="note">Ye calculator andaza deta hai. Pakka rate, EMI aur charges bank ke sanction letter se hi batayein.</p>
+</section>
+<section id="ta" hidden>
+<p class="note">Mota akshar padh kar bolein. Neeche us bhasha ki likhawat aur matlab hai.</p>
+<div class="line"><b>Vanakkam sir. Naan loan department-lerundhu pesaren.</b><span lang="ta">வணக்கம் சார். நான் லோன் டிபார்ட்மென்ட்லேருந்து பேசறேன்.</span><small>Namaste sir, main loan department se bol raha hoon.</small></div>
+<div class="line"><b>Rendu nimisham pesalaamaa?</b><span lang="ta">ரெண்டு நிமிஷம் பேசலாமா?</span><small>Kya 2 minute baat kar sakte hain?</small></div>
+<div class="line"><b>Ungalukku business loan venumaa, illa OD limit venumaa?</b><span lang="ta">உங்களுக்கு பிசினஸ் லோன் வேணுமா, இல்ல OD லிமிட் வேணுமா?</span><small>Aapko business loan chahiye ya OD limit?</small></div>
+<div class="line"><b>Neenga enna business panreenga?</b><span lang="ta">நீங்க என்ன பிசினஸ் பண்றீங்க?</span><small>Aap kya business karte hain?</small></div>
+<div class="line"><b>Ungalukku evvalavu panam venum?</b><span lang="ta">உங்களுக்கு எவ்வளவு பணம் வேணும்?</span><small>Aapko kitna paisa chahiye?</small></div>
+<div class="line"><b>Business ethanai varushamaa nadakkudhu?</b><span lang="ta">பிசினஸ் எத்தனை வருஷமா நடக்குது?</span><small>Business kitne saal se chal raha hai?</small></div>
+<div class="line"><b>Ungakitta GST, ITR irukkaa?</b><span lang="ta">உங்ககிட்ட GST, ITR இருக்கா?</span><small>Kya aapke paas GST aur ITR hai?</small></div>
+<div class="line"><b>Ippo vera edhaavadhu loan odudhaa?</b><span lang="ta">இப்போ வேற ஏதாவது லோன் ஓடுதா?</span><small>Abhi koi doosra loan chal raha hai?</small></div>
+<div class="line"><b>Sir, mel vivarangalai ungalukku WhatsApp panren. Indha number-la WhatsApp irukkaa?</b><span lang="ta">சார், மேல் விவரங்களை உங்களுக்கு வாட்ஸ்அப் பண்றேன். இந்த நம்பர்ல வாட்ஸ்அப் இருக்கா?</span><small>Sir, aage ki jankari WhatsApp kar deta hoon. Is number par WhatsApp hai?</small></div>
+<div class="line"><b>Romba nandri sir.</b><span lang="ta">ரொம்ப நன்றி சார்.</span><small>Bahut dhanyavaad sir.</small></div>
+<h2>Zarurat pade to</h2>
+<div class="line"><b>Enakku Tamil konjam-dhaan theriyum.</b><span lang="ta">எனக்கு தமிழ் கொஞ்சம்தான் தெரியும்.</span><small>Mujhe aapki bhasha thodi hi aati hai.</small></div>
+<h2>Samne wala ye bol sakta hai</h2>
+<div class="line"><b>Aamaa</b><span lang="ta">ஆமா</span><small>Haan</small></div>
+<div class="line"><b>Vendaam</b><span lang="ta">வேண்டாம்</span><small>Nahi chahiye</small></div>
+<div class="line"><b>Vatti evvalavu?</b><span lang="ta">வட்டி எவ்வளவு?</span><small>Byaj kitna hai?</small></div>
+<div class="line"><b>Appuram call pannunga</b><span lang="ta">அப்புறம் கால் பண்ணுங்க</span><small>Baad me call karna</small></div>
+</section>
+
+<section id="te" hidden>
+<p class="note">Mota akshar padh kar bolein. Neeche us bhasha ki likhawat aur matlab hai.</p>
+<div class="line"><b>Namaskaaram sir. Nenu loan department nunchi maatlaadutunnaanu.</b><span lang="te">నమస్కారం సార్. నేను లోన్ డిపార్ట్‌మెంట్ నుంచి మాట్లాడుతున్నాను.</span><small>Namaste sir, main loan department se bol raha hoon.</small></div>
+<div class="line"><b>Rendu nimishaalu maatlaadavacchaa?</b><span lang="te">రెండు నిమిషాలు మాట్లాడవచ్చా?</span><small>Kya 2 minute baat kar sakte hain?</small></div>
+<div class="line"><b>Meeku business loan kaavaalaa, leka OD limit kaavaalaa?</b><span lang="te">మీకు బిజినెస్ లోన్ కావాలా, లేక OD లిమిట్ కావాలా?</span><small>Aapko business loan chahiye ya OD limit?</small></div>
+<div class="line"><b>Meeru ye business chestunnaaru?</b><span lang="te">మీరు ఏ బిజినెస్ చేస్తున్నారు?</span><small>Aap kya business karte hain?</small></div>
+<div class="line"><b>Meeku entha dabbu kaavaali?</b><span lang="te">మీకు ఎంత డబ్బు కావాలి?</span><small>Aapko kitna paisa chahiye?</small></div>
+<div class="line"><b>Mee business enni samvatsaraala nunchi nadustondi?</b><span lang="te">మీ బిజినెస్ ఎన్ని సంవత్సరాల నుంచి నడుస్తోంది?</span><small>Business kitne saal se chal raha hai?</small></div>
+<div class="line"><b>Mee daggara GST, ITR unnaayaa?</b><span lang="te">మీ దగ్గర GST, ITR ఉన్నాయా?</span><small>Kya aapke paas GST aur ITR hai?</small></div>
+<div class="line"><b>Ippudu vere loan emainaa undaa?</b><span lang="te">ఇప్పుడు వేరే లోన్ ఏమైనా ఉందా?</span><small>Abhi koi doosra loan chal raha hai?</small></div>
+<div class="line"><b>Sir, migathaa vivaraalu meeku WhatsApp chestaanu. Ee number-lo WhatsApp undaa?</b><span lang="te">సార్, మిగతా వివరాలు మీకు వాట్సాప్ చేస్తాను. ఈ నంబర్‌లో వాట్సాప్ ఉందా?</span><small>Sir, aage ki jankari WhatsApp kar deta hoon. Is number par WhatsApp hai?</small></div>
+<div class="line"><b>Dhanyavaadaalu sir.</b><span lang="te">ధన్యవాదాలు సార్.</span><small>Bahut dhanyavaad sir.</small></div>
+<h2>Zarurat pade to</h2>
+<div class="line"><b>Naaku Telugu koncheme vacchu.</b><span lang="te">నాకు తెలుగు కొంచెమే వచ్చు.</span><small>Mujhe aapki bhasha thodi hi aati hai.</small></div>
+<h2>Samne wala ye bol sakta hai</h2>
+<div class="line"><b>Avunu</b><span lang="te">అవును</span><small>Haan</small></div>
+<div class="line"><b>Vaddu</b><span lang="te">వద్దు</span><small>Nahi chahiye</small></div>
+<div class="line"><b>Vaddee entha?</b><span lang="te">వడ్డీ ఎంత?</span><small>Byaj kitna hai?</small></div>
+<div class="line"><b>Tarvaata call cheyandi</b><span lang="te">తర్వాత కాల్ చేయండి</span><small>Baad me call karna</small></div>
+</section>
+
+<section id="kn" hidden>
+<p class="note">Mota akshar padh kar bolein. Neeche us bhasha ki likhawat aur matlab hai.</p>
+<div class="line"><b>Namaskaara sir. Naanu loan department-ninda maataadtiddeeni.</b><span lang="kn">ನಮಸ್ಕಾರ ಸರ್. ನಾನು ಲೋನ್ ಡಿಪಾರ್ಟ್‌ಮೆಂಟ್‌ನಿಂದ ಮಾತಾಡ್ತಿದ್ದೀನಿ.</span><small>Namaste sir, main loan department se bol raha hoon.</small></div>
+<div class="line"><b>Eradu nimisha maataadabahudaa?</b><span lang="kn">ಎರಡು ನಿಮಿಷ ಮಾತಾಡಬಹುದಾ?</span><small>Kya 2 minute baat kar sakte hain?</small></div>
+<div class="line"><b>Nimage business loan bekaa, athavaa OD limit bekaa?</b><span lang="kn">ನಿಮಗೆ ಬಿಸಿನೆಸ್ ಲೋನ್ ಬೇಕಾ, ಅಥವಾ OD ಲಿಮಿಟ್ ಬೇಕಾ?</span><small>Aapko business loan chahiye ya OD limit?</small></div>
+<div class="line"><b>Neevu yaava business maadteeraa?</b><span lang="kn">ನೀವು ಯಾವ ಬಿಸಿನೆಸ್ ಮಾಡ್ತೀರಾ?</span><small>Aap kya business karte hain?</small></div>
+<div class="line"><b>Nimage eshtu hana beku?</b><span lang="kn">ನಿಮಗೆ ಎಷ್ಟು ಹಣ ಬೇಕು?</span><small>Aapko kitna paisa chahiye?</small></div>
+<div class="line"><b>Nimma business eshtu varshadinda nadeetide?</b><span lang="kn">ನಿಮ್ಮ ಬಿಸಿನೆಸ್ ಎಷ್ಟು ವರ್ಷದಿಂದ ನಡೀತಿದೆ?</span><small>Business kitne saal se chal raha hai?</small></div>
+<div class="line"><b>Nimma hatra GST, ITR ideyaa?</b><span lang="kn">ನಿಮ್ಮ ಹತ್ರ GST, ITR ಇದೆಯಾ?</span><small>Kya aapke paas GST aur ITR hai?</small></div>
+<div class="line"><b>Eega bere yaavudaadaroo loan ideyaa?</b><span lang="kn">ಈಗ ಬೇರೆ ಯಾವುದಾದರೂ ಲೋನ್ ಇದೆಯಾ?</span><small>Abhi koi doosra loan chal raha hai?</small></div>
+<div class="line"><b>Sir, mundina maahiti nimage WhatsApp maadteeni. Ee number-nalli WhatsApp ideyaa?</b><span lang="kn">ಸರ್, ಮುಂದಿನ ಮಾಹಿತಿ ನಿಮಗೆ ವಾಟ್ಸಾಪ್ ಮಾಡ್ತೀನಿ. ಈ ನಂಬರ್‌ನಲ್ಲಿ ವಾಟ್ಸಾಪ್ ಇದೆಯಾ?</span><small>Sir, aage ki jankari WhatsApp kar deta hoon. Is number par WhatsApp hai?</small></div>
+<div class="line"><b>Tumbaa dhanyavaada sir.</b><span lang="kn">ತುಂಬಾ ಧನ್ಯವಾದ ಸರ್.</span><small>Bahut dhanyavaad sir.</small></div>
+<h2>Zarurat pade to</h2>
+<div class="line"><b>Nanage Kannada swalpa maatra barutte.</b><span lang="kn">ನನಗೆ ಕನ್ನಡ ಸ್ವಲ್ಪ ಮಾತ್ರ ಬರುತ್ತೆ.</span><small>Mujhe aapki bhasha thodi hi aati hai.</small></div>
+<h2>Samne wala ye bol sakta hai</h2>
+<div class="line"><b>Haudu</b><span lang="kn">ಹೌದು</span><small>Haan</small></div>
+<div class="line"><b>Beda</b><span lang="kn">ಬೇಡ</span><small>Nahi chahiye</small></div>
+<div class="line"><b>Baddi eshtu?</b><span lang="kn">ಬಡ್ಡಿ ಎಷ್ಟು?</span><small>Byaj kitna hai?</small></div>
+<div class="line"><b>Aamele call maadi</b><span lang="kn">ಆಮೇಲೆ ಕಾಲ್ ಮಾಡಿ</span><small>Baad me call karna</small></div>
+</section>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const n=id=>Math.max(0,parseFloat($(id).value)||0);
+const rs=v=>isFinite(v)?'₹'+Math.round(v).toLocaleString('en-IN'):'-';
+function loan(P,pct,per,m,type){
+  const r=pct*per/1200;
+  if(!P||!m)return{emi:0,int:0,tot:0};
+  let emi;
+  if(type==='flat')emi=(P+P*r*m)/m;
+  else emi=r?P*r/(1-Math.pow(1+r,-m)):P/m;
+  return{emi,int:emi*m-P,tot:emi*m};
+}
+function calc(){
+  const P=n('amt'),x=loan(P,n('rate'),+$('per').value,Math.round(n('yrs')*12),$('type').value);
+  $('emi').textContent=rs(x.emi);$('int').textContent=rs(x.int);$('tot').textContent=rs(x.tot);
+  $('pf').textContent=rs(P*n('fee')/100*1.18);
+  const d=n('use')*n('orate')/100/365;
+  $('oday').textContent='₹'+d.toFixed(2);$('oint').textContent=rs(d*n('days'));
+  const l=n('lim')-n('use');
+  $('left').textContent=l<0?'Limit se '+rs(-l)+' zyada':rs(l);
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+const tabs=document.querySelectorAll('nav button');
+tabs.forEach(b=>b.onclick=()=>tabs.forEach(o=>{o.setAttribute('aria-pressed',o===b);$(o.dataset.t).hidden=o!==b}));
+try{$('notes').value=localStorage.getItem('notes')||''}catch(e){}
+$('notes').oninput=()=>{try{localStorage.setItem('notes',$('notes').value)}catch(e){}};
+calc();
+</script>
+
+</body></html>
