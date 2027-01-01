@@ -1,1 +1,24 @@
+{
+  "name": "Loanyfy",
+  "short_name": "Loanyfy",
+  "start_url": "/loanyfy/",
+  "scope": "/loanyfy/",
+  "display": "standalone",
+  "background_color": "#0e1719",
+  "theme_color": "#0b6e69",
+  "icons": [
+    {
+      "src": "/loanyfy/1798709260058.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/loanyfy/1798709260058.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
 
